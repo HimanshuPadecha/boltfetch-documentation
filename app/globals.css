@@ -1,0 +1,65 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  --font-display: var(--font-display);
+  --color-volt: #CCFF00;
+  --color-cyan: #00F0FF;
+  --color-industrial-bg: #070A0F;
+  --color-industrial-surface: #111621;
+  --color-industrial-border: #1E2638;
+  
+  --color-border: hsl(var(--border) / <alpha-value>);
+  --color-background: hsl(var(--background) / <alpha-value>);
+  --color-foreground: hsl(var(--foreground) / <alpha-value>);
+  --color-muted: hsl(var(--muted) / <alpha-value>);
+  --color-muted-foreground: hsl(var(--muted-foreground) / <alpha-value>);
+}
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --border: 214.3 31.8% 91.4%;
+  }
+
+  .dark {
+    --background: 222 36% 4%;
+    --foreground: 210 40% 98%;
+    --muted: 217 32% 17%;
+    --muted-foreground: 215 20% 65%;
+    --border: 217 32% 17%;
+  }
+}
+
+body {
+  background-color: var(--color-industrial-bg);
+  color: var(--color-foreground);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-industrial-bg);
+  border-left: 1px solid var(--color-industrial-border);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-industrial-surface);
+  border: 1px solid var(--color-industrial-border);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2a3441;
+}
+
+/* Blueprint Grid Utility */
+.bg-blueprint {
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(30, 38, 56, 0.5) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(30, 38, 56, 0.5) 1px, transparent 1px);
+}
